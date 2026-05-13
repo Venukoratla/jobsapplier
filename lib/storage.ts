@@ -3,20 +3,17 @@ import { JobLink } from "./types";
 const isNetlify = !!process.env.NETLIFY;
 
 // ── Netlify Blobs storage ──
-async function getBlobStore() {
-  const { getStore } = await import("@netlify/blobs");
-  return getStore("job-links");
-}
-
 async function getLinksFromBlobs(): Promise<JobLink[]> {
-  const store = await getBlobStore();
+  const { getStore } = await import("@netlify/blobs");
+  const store = getStore({ name: "job-links", consistency: "strong" });
   const data = await store.get("links", { type: "text" });
   if (!data) return [];
   return JSON.parse(data) as JobLink[];
 }
 
 async function saveLinksToBlobs(links: JobLink[]): Promise<void> {
-  const store = await getBlobStore();
+  const { getStore } = await import("@netlify/blobs");
+  const store = getStore({ name: "job-links", consistency: "strong" });
   await store.set("links", JSON.stringify(links));
 }
 
@@ -47,7 +44,10 @@ async function saveLinksToFile(links: JobLink[]): Promise<void> {
 
 // ── Public API ──
 export async function getLinks(): Promise<JobLink[]> {
-  return isNetlify ? getLinksFromBlobs() : getLinksFromFile();
+  if (isNetlify) {
+    return getLinksFromBlobs();
+  }
+  return getLinksFromFile();
 }
 
 export async function addLink(link: JobLink): Promise<JobLink> {

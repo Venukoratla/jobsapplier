@@ -16,9 +16,15 @@ export default function Home() {
     try {
       const res = await fetch("/api/links");
       const data = await res.json();
-      setLinks(data);
+      if (Array.isArray(data)) {
+        setLinks(data);
+      } else {
+        console.error("API returned non-array:", data);
+        setLinks([]);
+      }
     } catch (error) {
       console.error("Failed to fetch links:", error);
+      setLinks([]);
     } finally {
       setLoading(false);
     }

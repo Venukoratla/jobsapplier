@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     if (isNetlify) {
       // Store in Netlify Blobs
       const { getStore } = await import("@netlify/blobs");
-      const store = getStore("job-images");
+      const store = getStore({ name: "job-images", consistency: "strong" });
       await store.set(fileId, bytes, {
         metadata: { contentType: file.type },
       });

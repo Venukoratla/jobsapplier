@@ -6,7 +6,7 @@ export async function GET(
 ) {
   try {
     const { getStore } = await import("@netlify/blobs");
-    const store = getStore("job-images");
+    const store = getStore({ name: "job-images", consistency: "strong" });
 
     const { id } = params;
     const blob = await store.getWithMetadata(id, { type: "arrayBuffer" });
