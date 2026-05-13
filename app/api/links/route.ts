@@ -4,9 +4,10 @@ import { getLinks, addLink } from "@/lib/storage";
 
 export async function GET() {
   try {
-    const links = getLinks();
+    const links = await getLinks();
     return NextResponse.json(links);
-  } catch {
+  } catch (err) {
+    console.error("GET /api/links error:", err);
     return NextResponse.json(
       { error: "Failed to fetch links" },
       { status: 500 }
@@ -26,7 +27,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const newLink = addLink({
+    const newLink = await addLink({
       id: uuidv4(),
       companyName,
       url,
@@ -35,7 +36,8 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json(newLink, { status: 201 });
-  } catch {
+  } catch (err) {
+    console.error("POST /api/links error:", err);
     return NextResponse.json(
       { error: "Failed to add link" },
       { status: 500 }
