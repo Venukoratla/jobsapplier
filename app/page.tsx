@@ -38,7 +38,7 @@ export default function Home() {
     try {
       const res = await fetch(`/api/links/${id}`, { method: "DELETE" });
       if (res.ok) {
-        setLinks((prev) => prev.filter((link) => link.id !== id));
+        setLinks((prev) => prev.filter((link) => link._id !== id));
       }
     } catch (error) {
       console.error("Failed to delete link:", error);
@@ -105,7 +105,7 @@ export default function Home() {
         {!loading && filteredLinks.length > 0 && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {filteredLinks.map((link) => (
-              <LinkCard key={link.id} link={link} onDelete={handleDelete} />
+              <LinkCard key={link._id} link={link} onDelete={handleDelete} />
             ))}
           </div>
         )}

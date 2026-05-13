@@ -16,7 +16,7 @@ export default function LinkCard({ link, onDelete }: LinkCardProps) {
 
   const handleDelete = async () => {
     setIsDeleting(true);
-    onDelete(link.id);
+    onDelete(link._id);
   };
 
   const getFaviconUrl = (url: string) => {

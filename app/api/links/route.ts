@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { v4 as uuidv4 } from "uuid";
 import { getLinks, addLink } from "@/lib/storage";
 
 export async function GET() {
@@ -28,11 +27,9 @@ export async function POST(request: NextRequest) {
     }
 
     const newLink = await addLink({
-      id: uuidv4(),
       companyName,
       url,
       logoUrl: logoUrl || "",
-      createdAt: new Date().toISOString(),
     });
 
     return NextResponse.json(newLink, { status: 201 });

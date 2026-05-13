@@ -1,5 +1,5 @@
 export interface JobLink {
-  id: string;
+  _id: string;
   companyName: string;
   url: string;
   logoUrl: string;
