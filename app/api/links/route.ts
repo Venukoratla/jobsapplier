@@ -6,9 +6,10 @@ export async function GET() {
     const links = await getLinks();
     return NextResponse.json(links);
   } catch (err) {
-    console.error("GET /api/links error:", err);
+    const message = err instanceof Error ? err.message : "Unknown error";
+    console.error("GET /api/links error:", message);
     return NextResponse.json(
-      { error: "Failed to fetch links" },
+      { error: "Failed to fetch links", details: message },
       { status: 500 }
     );
   }
@@ -34,9 +35,10 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(newLink, { status: 201 });
   } catch (err) {
-    console.error("POST /api/links error:", err);
+    const message = err instanceof Error ? err.message : "Unknown error";
+    console.error("POST /api/links error:", message);
     return NextResponse.json(
-      { error: "Failed to add link" },
+      { error: "Failed to add link", details: message },
       { status: 500 }
     );
   }
